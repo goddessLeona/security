@@ -1,8 +1,10 @@
 package com.example.ProjectSpringBoot.MappingDTO;
 
 import com.example.ProjectSpringBoot.Entities.Locations;
+import com.example.ProjectSpringBoot.Entities.Role;
 import com.example.ProjectSpringBoot.Entities.Users;
 import com.example.ProjectSpringBoot.Repository.LocationRepository;
+import com.example.ProjectSpringBoot.Repository.RoleRepository;
 import com.example.ProjectSpringBoot.RequestsDTO.AddNewUserRequestDTO;
 import com.example.ProjectSpringBoot.ResponseDTO.AddNewUserResponsDTO;
 import org.springframework.stereotype.Component;
@@ -13,9 +15,11 @@ import java.time.LocalDateTime;
 public class AddNewUserMapping {
 
     private final LocationRepository locationRepository;
+    private final RoleRepository roleRepository;
 
-    public AddNewUserMapping(LocationRepository locationRepository) {
+    public AddNewUserMapping(LocationRepository locationRepository, RoleRepository roleRepository) {
         this.locationRepository = locationRepository;
+        this.roleRepository = roleRepository;
     }
 
     public Users toEntity(AddNewUserRequestDTO dto, Locations locations){
@@ -35,10 +39,13 @@ public class AddNewUserMapping {
         users.setEmail(dto.getEmail());
         users.setUserName(dto.getUserName());
         users.setPassword(dto.getPassword());
-
+        users.setEnabled(true);
         users.setLocation(locations);
 
         users.setRegistrationAt(LocalDateTime.now());
+
+        Role userRole = roleRepository.findByRole("ROLE_USER").orElseThrow(()-> new RuntimeException("Default role not found"));
+        users.getRoles().add(userRole);
 
         return users;
 

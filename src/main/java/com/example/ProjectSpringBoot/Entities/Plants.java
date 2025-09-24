@@ -71,4 +71,11 @@ public class Plants {
     public void setExchangeItem(List<Exchange_items> exchangeItem) {
         this.exchangeItem = exchangeItem;
     }
+
+    @Override
+    public String toString() {
+        return "Plants{" +
+                "name='" + name + '\'' +
+                '}';
+    }
 }

@@ -45,7 +45,6 @@ public class UsersPlantsController {
                     responseDTO
             );
 
-            logger.info("New plant got created: {}", usersPlants);
 
             return ResponseEntity
                     .status(HttpStatus.CREATED)

@@ -3,13 +3,17 @@ package com.example.ProjectSpringBoot.RequestsDTO;
 import com.example.ProjectSpringBoot.Entities.Enums;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class ExchangeItemsDTO {
 
     @NotNull(message = "plant id is required to for the exchange")
     private Long plantId;
+
     @NotBlank(message = "Owner user name is required for the exchange")
+    @Size(max = 50, message = "The owners username can not be longer than 50 characters")
     private String ownerUserName;
+
     @NotNull(message = "Exchange type is required for the exchange")
     private Enums.Exchange exchangeType;
 

@@ -11,28 +11,41 @@ import jakarta.validation.constraints.Size;
 public class AddNewUserRequestDTO {
 
     @NotBlank(message = "First name is required")
+    @Size(max =50, message = "First name can not be longer than 50 characters")
+    @OnlyText(message="First name can not contain nr")
     private String first_name;
+
     @NotBlank(message = "Last name is required")
+    @Size(max =50, message = "Last name can not be longer than 50 characters")
+    @OnlyText(message="Last name can not contain nr")
     private String last_name;
 
-    @NotBlank
+    @NotBlank(message = "email is required")
     @UniqueEmail
+    @Size(max =100, message = "Please use an email that do not exceed 100 characters")
     @Email(message = "must be a valid email")
+    @Pattern(regexp = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+            message = "Email must be a valid format (e.g. test@example.com)")
     private String email;
-    @NotBlank
+
+    @NotBlank(message= "Username is required")
     @UniqueUserName
+    @Size(min =3, max= 50, message = "Username must be between 3 and 50 characters")
     private String userName;
 
     @NotBlank
-    @Size(min = 7, message = "Password must be at least 7 characters long")
+    @Size(min = 8, max= 50, message = "Password must be between 8 and 50 characters long")
     @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d).*$",
-    message = "Password must contain at least one uppercase letter and one digit")
+    message = "Have to contain at least one uppercase letter and one digit")
     private String password;
 
     @NotBlank(message = "city is required")
-    @OnlyText
+    @OnlyText(message="Name of city can not contain any numbers")
+    @Size(max =50, message = "Name of city can not be longer than 50 characters")
     private String city;
+
     @NotBlank(message = "state is required")
+    @Size(max =50, message = "The state name can not be longer than 50 characters")
     @OnlyText
     private String state;
 

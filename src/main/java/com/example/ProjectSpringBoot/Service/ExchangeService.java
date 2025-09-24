@@ -63,6 +63,16 @@ public class ExchangeService {
             Plants plant = plantRepository.findById(itemsDTO.getPlantId())
                     .orElseThrow(()-> new RuntimeException("plant not found with ID: " + itemsDTO.getPlantId()));
 
+            // check if the user have plants with plant id
+            UsersPlants usersPlants = usersPlantsRepository
+                    .findByUserAndPlant(owner,plant)
+                    .orElseThrow(()-> new RuntimeException("User " + owner.getUserName()+ "does not own plant "+ plant.getName()));
+
+            //check if the plant have stock
+            if(usersPlants.getStock()== null || usersPlants.getStock()<= 0){
+                throw new RuntimeException("Plant " + plant.getName() + "Is out of stock for user" + owner.getUserName());
+            }
+
             Exchange_items item = exchangeOfferMapping.toEntity(itemsDTO,owner,plant);
 
             //Link item to the saved offer
@@ -174,10 +184,16 @@ public class ExchangeService {
         List<UsersExchangeOffersResponseDTO> offers = new ArrayList<>();
 
         for(Exchange_offers offer : offersFromDB){
+
+            if(offer.getOfferedByUser().getUserName().equals(userName)){
+                continue;
+            }
+
             UsersExchangeOffersResponseDTO dto = new UsersExchangeOffersResponseDTO();
 
             dto.setExchangeId(offer.getId());
             dto.setStatus(offer.getStatus());
+            dto.setSenderUserName(offer.getOfferedByUser().getUserName());
 
             //get the info from the Exchange_item table
             List<Exchange_items> items = exchangeItemRepository.findByOfferId(offer.getId());

@@ -6,11 +6,9 @@ import com.example.ProjectSpringBoot.MappingDTO.SearchPlantsByCityMappingDTO;
 import com.example.ProjectSpringBoot.RequestsDTO.SearchPlantsByCityRequestDTO;
 import com.example.ProjectSpringBoot.RequestsDTO.SearchPlantsByUserReqestDTO;
 //import com.example.ProjectSpringBoot.ResponseDTO.FindUserByLastNameResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.GetAllPlantsResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByCityResponsDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByNameResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByUserResponseDTO;
+import com.example.ProjectSpringBoot.ResponseDTO.*;
 import com.example.ProjectSpringBoot.Service.PlantSearchService;
+import com.example.ProjectSpringBoot.Service.UsersPlantsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -28,10 +26,13 @@ import java.util.List;
 public class PlantSearchController {
 
     private PlantSearchService plantSearchService;
+    private UsersPlantsService usersPlantsService;
     private SearchPlantsByCityMappingDTO searchPlantsByCityMappingDTO;
 
-    public PlantSearchController(PlantSearchService plantSearchService, SearchPlantsByCityMappingDTO searchPlantsByCityMappingDTO) {
+    public PlantSearchController(PlantSearchService plantSearchService, UsersPlantsService usersPlantsService,
+        SearchPlantsByCityMappingDTO searchPlantsByCityMappingDTO) {
         this.plantSearchService = plantSearchService;
+        this.usersPlantsService = usersPlantsService;
         this.searchPlantsByCityMappingDTO = searchPlantsByCityMappingDTO;
     }
 
@@ -187,4 +188,66 @@ public class PlantSearchController {
         return findByName;
     }
 
+    @GetMapping("/byplantname2/{plantName}")
+    public ResponseEntity<ApiResponse<List<SearchPlantsByNameResponseDTO>>> findPlantsByName(@PathVariable String plantName){
+
+        try{
+
+            List<SearchPlantsByNameResponseDTO> responseDTOList = plantSearchService.findByName(plantName);
+
+            if(responseDTOList.isEmpty()){
+
+                ApiResponse<List<SearchPlantsByNameResponseDTO>> notFoundResponse = new ApiResponse<>(
+                        "Not found",
+                        "There where no plants found with the name: " + plantName,
+                        new ArrayList<>()
+                );
+                return ResponseEntity
+                        .status(HttpStatus.NOT_FOUND)
+                        .body(notFoundResponse);
+            }
+
+            ApiResponse<List<SearchPlantsByNameResponseDTO>> successResponse = new ApiResponse<>(
+                    "success",
+                    "Plants found in city: " + plantName,
+                    responseDTOList
+            );
+
+            return ResponseEntity.ok(successResponse);
+
+        } catch (Exception e) {
+
+            logger.error("Error occurred while searching for plants by city", e);
+
+            ApiResponse<List<SearchPlantsByNameResponseDTO>> errorResponse = new ApiResponse<>(
+                    "Error",
+                    "Something went wrong while processing your request",
+                    null
+            );
+
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(errorResponse);
+        }
+
+    }
+
+    @GetMapping("/byId/{id}")
+    public ResponseEntity<ApiResponse<GetPlantInfoByPlantId>> getPlantById(@PathVariable Long id) {
+
+        GetPlantInfoByPlantId plant = usersPlantsService.findPlantById(id);
+
+        if (plant == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>("Not found", "Plant not found", null));
+        }
+        return ResponseEntity.ok(new ApiResponse<>("Success", "Plant found", plant));
+    }
+
 }
+
+
+
+
+
+

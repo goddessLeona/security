@@ -64,4 +64,11 @@ public class UsersPlants {
     public void setStock(Long stock) {
         this.stock = stock;
     }
+
+    @Override
+    public String toString() {
+        return "UsersPlants{" +
+                "plant=" + plant +
+                '}';
+    }
 }

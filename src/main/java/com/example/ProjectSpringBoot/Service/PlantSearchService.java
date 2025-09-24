@@ -16,6 +16,7 @@ import com.example.ProjectSpringBoot.ResponseDTO.GetAllPlantsResponseDTO;
 import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByCityResponsDTO;
 import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByNameResponseDTO;
 import com.example.ProjectSpringBoot.ResponseDTO.SearchPlantsByUserResponseDTO;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -43,12 +44,13 @@ public class PlantSearchService {
     //search for plants by city
     public List<SearchPlantsByCityResponsDTO> searchByCity(SearchPlantsByCityRequestDTO requestDTO){
 
-       String city = requestDTO.getCity();
-       List<UsersPlants> entities =usersPlantsRepository.findByUserLocationCity(city);
-       return searchPlantsByCityMappingDTO.toResponseDTOList(entities);
+        String city = requestDTO.getCity();
+        List<UsersPlants> entities =usersPlantsRepository.findByUserLocationCity(city);
+        return searchPlantsByCityMappingDTO.toResponseDTOList(entities);
     }
 
     //Search for plants by user
+    @PreAuthorize("hasRole('USER')")
     public SearchPlantsByUserResponseDTO searchByUser (SearchPlantsByUserReqestDTO requestDTO){
 
         String userName = requestDTO.getUserName();
@@ -78,7 +80,8 @@ public class PlantSearchService {
     //Search plants by name (using mapper and builder)
     public List<SearchPlantsByNameResponseDTO> findByName(String name){
 
-        List<UsersPlants> usersPlants = usersPlantsRepository.findByPlantName(name);
+        String trimmedName = name.trim();
+        List<UsersPlants> usersPlants = usersPlantsRepository.findByPlantName(trimmedName);
 
         return searchPlantByNameMapping.mapFromEntities(usersPlants);
     }

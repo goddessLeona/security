@@ -3,11 +3,8 @@ package com.example.ProjectSpringBoot.ResponseDTO;
 public class SearchPlantsByCityResponsDTO {
 
     private String userName;
-
     private String city;
-
     private String name;
-
     private String description;
     private Long stock;
 

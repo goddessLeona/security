@@ -1,25 +1,31 @@
 package com.example.ProjectSpringBoot.Controller;
 
 import com.example.ProjectSpringBoot.ApiResponse;
+import com.example.ProjectSpringBoot.Entities.Enums;
 import com.example.ProjectSpringBoot.Entities.Exchange_items;
 import com.example.ProjectSpringBoot.Entities.Exchange_offers;
 import com.example.ProjectSpringBoot.MappingDTO.ExchangeOfferMapping;
+import com.example.ProjectSpringBoot.RequestsDTO.ExchangeItemsDTO;
 import com.example.ProjectSpringBoot.RequestsDTO.ExchangeOfferRequestDTO;
 import com.example.ProjectSpringBoot.RequestsDTO.ReplyOfferRequestDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.ExchangeOfferResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.GetAllOffersResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.ReplyOfferResponseDTO;
-import com.example.ProjectSpringBoot.ResponseDTO.UsersExchangeOffersResponseDTO;
+import com.example.ProjectSpringBoot.ResponseDTO.*;
+import com.example.ProjectSpringBoot.Security.CustomUserDetails;
 import com.example.ProjectSpringBoot.Service.ExchangeService;
+import com.example.ProjectSpringBoot.Service.UsersPlantsService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.json.GsonBuilderUtils;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/exchange")
@@ -27,24 +33,45 @@ public class ExchangeController {
 
     private final ExchangeService exchangeService;
     private final ExchangeOfferMapping exchangeOfferMapping;
+    private final UsersPlantsService usersPlantsService;
 
-    public ExchangeController(ExchangeService exchangeService, ExchangeOfferMapping exchangeOfferMapping) {
+    public ExchangeController(ExchangeService exchangeService, ExchangeOfferMapping exchangeOfferMapping, UsersPlantsService usersPlantsService) {
         this.exchangeService = exchangeService;
         this.exchangeOfferMapping = exchangeOfferMapping;
+        this.usersPlantsService = usersPlantsService;
     }
 
     private static final Logger logger = LoggerFactory.getLogger(ExchangeController.class);
 
     //make an exchange offer to another user
     @PostMapping("/offer")
-    public ResponseEntity<ApiResponse<ExchangeOfferResponseDTO>> makeExchangeOffer(@RequestBody @Valid ExchangeOfferRequestDTO requestDTO){
+    public ResponseEntity<ApiResponse<ExchangeOfferResponseDTO>> makeExchangeOffer(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestBody @Valid ExchangeOfferRequestDTO requestDTO,
+            BindingResult result){
+
+        if(result.hasErrors()){
+            String errorMessage = result.getAllErrors().stream()
+                    .map(ObjectError:: getDefaultMessage)
+                    .collect(Collectors.joining(", "));
+
+            logger.warn("Validation failed for user {}: {}", userDetails.getUsername(),errorMessage);
+
+            ApiResponse<ExchangeOfferResponseDTO> errorResponse = new ApiResponse<>(
+                    "error",
+                    "Validation failed",
+                    null
+            );
+
+            return ResponseEntity.badRequest().body(errorResponse);
+        }
 
         try{
-
             // Call the service layer to handel the exchange logic
             ExchangeOfferResponseDTO responseDTO = exchangeService.exchangeOffer(requestDTO);
 
-            logger.info("A new Exchange offer got created");
+            logger.info("A new Exchange offer got created by user {}", userDetails.getUsername());
+
                     ApiResponse<ExchangeOfferResponseDTO> response = new ApiResponse<>(
                             "success",
                             "A new offer got created",
@@ -56,9 +83,12 @@ public class ExchangeController {
                     .body(response);
 
         } catch (RuntimeException e) {
+
+            logger.warn("Invalid exchange offer from user {}: {}", userDetails.getUsername(),e.getMessage());
+
             ApiResponse<ExchangeOfferResponseDTO> errorResponse = new ApiResponse<>(
                     "error",
-                    e.getMessage(),
+                    "Sadly there was a problem and it did not work to make the exchange offer",
                     null
             );
 
@@ -67,10 +97,12 @@ public class ExchangeController {
                     .body(errorResponse);
 
         } catch (Exception e) {
-            logger.error("failed to add a exchange offer", e);
+
+            logger.error("failed to add a exchange offer for user {}", userDetails.getUsername(),e);
+
             ApiResponse<ExchangeOfferResponseDTO> errorResponse = new ApiResponse<>(
                     "error",
-                    "an unexpected error occurred",
+                    "An unexpected error occurred",
                     null
             );
 
@@ -99,9 +131,11 @@ public class ExchangeController {
                     .body(response);
         } catch (RuntimeException e) {
 
+            logger.warn("reply offer failed: {}", e.getMessage());
+
             ApiResponse<ReplyOfferResponseDTO> errorResponse = new ApiResponse<>(
                     "error",
-                    "something went wrong:" + e.getMessage(),
+                    "something went wrong, could not update offer status:",
                     null
             );
 
@@ -181,4 +215,7 @@ public class ExchangeController {
                     .body(errorResponse);
         }
     }
+
+
+
 }

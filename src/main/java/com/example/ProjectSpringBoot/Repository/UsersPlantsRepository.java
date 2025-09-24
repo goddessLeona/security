@@ -1,5 +1,7 @@
 package com.example.ProjectSpringBoot.Repository;
 
+import com.example.ProjectSpringBoot.Entities.Plants;
+import com.example.ProjectSpringBoot.Entities.Users;
 import com.example.ProjectSpringBoot.Entities.UsersPlants;
 import com.example.ProjectSpringBoot.Entities.UsersPlantsId;
 import com.example.ProjectSpringBoot.MappingDTO.SearchPlantByNameMapping;
@@ -33,5 +35,11 @@ public interface UsersPlantsRepository extends JpaRepository<UsersPlants, UsersP
     List<SearchPlantsByNameResponseDTO> findUsersWithPlantsInStock(@Param("plantName") String plantName);
 
     List<UsersPlants> findByPlantName(String name);
+
+    @Query("SELECT up FROM UsersPlants up WHERE up.plant.id = :plantId")
+    Optional<UsersPlants> findByPlantId(@Param("plantId") Long plantId);
+
+
+    Optional<UsersPlants> findByUserAndPlant(Users user, Plants plant);
 
 }

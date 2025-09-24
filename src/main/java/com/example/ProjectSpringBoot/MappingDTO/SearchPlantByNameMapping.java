@@ -29,6 +29,6 @@ public class SearchPlantByNameMapping {
                         .city(up.getUser().getLocation().getCity())
                         .available(up.getStock())
                         .build())
-                      .collect(Collectors.toList());
+                .collect(Collectors.toList());
     }
 }

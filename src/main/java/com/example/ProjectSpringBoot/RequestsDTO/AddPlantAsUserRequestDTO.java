@@ -3,18 +3,25 @@ package com.example.ProjectSpringBoot.RequestsDTO;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class AddPlantAsUserRequestDTO {
 
     @NotBlank(message = "User name is required")
+    @Size(max =50, message = "Username can not be longer than 50 characters")
     private String userName;
 
     @NotBlank(message = "Name of plant required")
+    @Size(max =50, message = "The name of plant can not be longer than 50 characters")
     private String name;
+
     @NotBlank(message = "type is required, could be perenn or annual...")
+    @Size(max =50, message = "The name of Type can not be longer than 50 characters")
     private String type;
 
+    @Size(max = 500, message = "Description can not be longer than 500 characters")
     private String description;
+
     @NotNull(message = "stock is required")
     @Min(value = 1, message= "Stock have to be at least 1")
     private Long stock;

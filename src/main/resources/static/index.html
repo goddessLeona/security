@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>plantApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="headerc">
+        <img
+          src="/images/plantAppHeader.png"
+          alt="header"
+          class="headerplant"
+        />
+        <h1 class="headerText">Exchange your plants</h1>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="navbox">
+        <span class="link start" id="start-link">About</span>
+        <span class="link line">-</span>
+        <span class="link git" id="git-link">Plants</span>
+        <span class="link line">-</span>
+        <span class="link signup" id="signup-link">Sign Up</span>
+        <span class="link line">-</span>
+        <span class="link login" id="login-link">Log in</span>
+      </div>
+    </nav>
+
+    <!-- === About Page === -->
+    <section class="open" id="start-page">
+      <div class="main-container">
+        <div class="side-pattern left"></div>
+        <div class="content-center">
+          <div class="about1">
+            <div class="text-box">
+              <p
+                id="logout-message"
+                class="info-text"
+                style="display: none"
+              ></p>
+              <div id="about">
+                Plant-Exchange platform For all of us that have to many
+                seedlings or cuttings!
+              </div>
+              <div class="introtext">
+                <p>
+                  The platform allows users to add a plant they own to their
+                  personal plant collection. <br />
+                  Users can view other user's plants and request exchange using
+                  items from their own collection.<br />
+                  Users can also search for available plants based on location,
+                  to find plants nearby.<br />
+                  <br />
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="text-box2">
+            <div class="seedlings">
+              <img src="/images/1.jpg" alt="header" class="seedlingimage" />
+              <img src="/images/2.png" alt="header" class="seedlingimage" />
+              <img src="/images/3.png" alt="header" class="seedlingimage" />
+              <div class="pseed"><p>SEEDLINGS NEED NEW HOME</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="side-pattern right"></div>
+      </div>
+    </section>
+
+    <!-- === Search Plant Page === -->
+    <section id="git-page">
+      <div class="main-container">
+        <div class="side-pattern right"></div>
+        <div class="content-center">
+          <div class="about1">
+            <div class="text-box">
+              <div id="about">Exchanging plants are cool!</div>
+              <p>
+                FIND OUT IF THERE ARE PLANTS IN YOUR AREA<br />
+                <br />
+              </p>
+              <div class="form-container">
+                <form id="findplantsbycity-form">
+                  <div class="formusername">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" required />
+                  </div>
+
+                  <div class="cb">
+                    <button class="citybtn" type="submit">Search</button>
+                  </div>
+                </form>
+                <p id="city-message"></p>
+                <div id="plant-results"></div>
+              </div>
+            </div>
+          </div>
+          <div class="text-box2">
+            <p>MORE SEARCH OPTIONS FOR REGISTRATED USERS<br /></p>
+          </div>
+        </div>
+        <div class="side-pattern right"></div>
+      </div>
+    </section>
+
+    <!-- === REGISTER FORM === -->
+    <section id="signup-page">
+      <div class="main-container">
+        <div class="side-pattern right"></div>
+        <div class="content-center">
+          <div class="about1">
+            <div class="text-box1">
+              <div id="about">Register yourself</div>
+              <div class="form-container">
+                <form id="signup-form">
+                  <input type="hidden" name="_csrf" value="..." />
+
+                  <div class="formusername">
+                    <label for="reg-firstname">First name:</label>
+                    <input
+                      type="text"
+                      id="reg-firstname"
+                      name="firstname"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="firstname-error"></div>
+
+                  <div class="formpassword">
+                    <label for="reg-lastname">Last name:</label>
+                    <input
+                      type="text"
+                      id="reg-lastname"
+                      name="lastname"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="lastname-error"></div>
+
+                  <div class="formpassword">
+                    <label for="reg-email">e-mail:</label>
+                    <input type="text" id="reg-email" name="email" required />
+                  </div>
+                  <div class="error-message" id="email-error"></div>
+
+                  <div class="formpassword">
+                    <label for="reg-username">User name:</label>
+                    <input
+                      type="text"
+                      id="reg-username"
+                      name="username"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="username-error"></div>
+
+                  <div class="formpassword">
+                    <label for="reg-password">Password:</label>
+                    <input
+                      type="password"
+                      id="reg-password"
+                      name="password"
+                      required
+                    />
+                  </div>
+                  <div class="error-message" id="password-error"></div>
+
+                  <p>
+                    Password have to contain 8 letters contain at least one
+                    uppercase letter and one digit
+                  </p>
+
+                  <div class="formpassword">
+                    <label for="reg-city">City:</label>
+                    <input type="text" id="reg-city" name="city" required />
+                  </div>
+                  <div class="error-message" id="city-error"></div>
+
+                  <div class="formpassword">
+                    <label for="reg-state">Län:</label>
+                    <select id="reg-state" name="state" required>
+                      <option value="">--Välj län--</option>
+                      <option value="Stockholms">Stockholm</option>
+                      <option value="Uppsala">Uppsala</option>
+                      <option value="Södermansland">Södermansland</option>
+                      <option value="Östergötland">Östergötland</option>
+                      <option value="Jönköping">Jönköping</option>
+                      <option value="Kronoberg">Kronoberg</option>
+                      <option value="Kalmar">Kalmar</option>
+                      <option value="Gotland">Gotland</option>
+                      <option value="Blekinge">Blekinge</option>
+                      <option value="Skåne">Skåne</option>
+                      <option value="Halland">Halland</option>
+                      <option value="Västra Götaland">Västra Götaland</option>
+                      <option value="Värmlands">Värmland</option>
+                      <option value="Örebro">Örebro</option>
+                      <option value="Västmanland">Västmanland</option>
+                      <option value="Dalarna">Dalarna</option>
+                      <option value="Gävleborg">Gävleborg</option>
+                      <option value="Västernorrland">Västernorrland</option>
+                      <option value="Jämtland">Jämtland</option>
+                      <option value="Västerbottens">Västerbotten</option>
+                      <option value="Norrbotten">Norrbotten</option>
+                    </select>
+                  </div>
+                  <div class="error-message" id="state-error"></div>
+
+                  <button class="loginbtn2" type="submit">Register</button>
+                </form>
+                <p id="signup-message"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-box2">
+            <p>READY TO ECHANGE PLANTS<br /></p>
+          </div>
+        </div>
+        <div class="side-pattern right"></div>
+      </div>
+    </section>
+
+    <!-- === Login Page === -->
+    <section id="login-page">
+      <div class="main-container">
+        <div class="side-pattern left"></div>
+        <div class="content-center">
+          <div class="about1">
+            <div class="text-box1">
+              <div id="about">SIGN INTO YOUR ACCOUNT</div>
+              <div class="form-container">
+                <form id="login-form" method="POST" action="/login">
+                  <input type="hidden" name="_csrf" id="csrf-token" />
+                  <div class="formusername">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required />
+                  </div>
+
+                  <div class="formpassword">
+                    <label for="password">Password:</label>
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      required
+                    />
+                  </div>
+
+                  <button class="loginbtn" type="submit">Login</button>
+                </form>
+                <p id="login-message"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-box2"></div>
+        </div>
+        <div class="side-pattern left"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footbox"><p>contact - petra.j-son@outlook.com</p></div>
+    </footer>
+
+    <script>
+      fetch("/csrf-token", { credentials: "include" })
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById("csrf-token").value = data.token;
+        });
+    </script>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>

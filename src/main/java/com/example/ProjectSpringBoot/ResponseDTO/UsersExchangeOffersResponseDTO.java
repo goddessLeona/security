@@ -10,14 +10,17 @@ public class UsersExchangeOffersResponseDTO {
     private String exchangeYourPlant;
     private String getPlant;
 
+    private String senderUserName;
+
     public UsersExchangeOffersResponseDTO() {
     }
 
-    public UsersExchangeOffersResponseDTO(Long exchangeId, Enums.ExchangeStatus status, String exchangeYourPlant, String getPlant) {
+    public UsersExchangeOffersResponseDTO(Long exchangeId, Enums.ExchangeStatus status, String exchangeYourPlant, String getPlant, String senderUserName) {
         this.exchangeId = exchangeId;
         this.status = status;
         this.exchangeYourPlant = exchangeYourPlant;
         this.getPlant = getPlant;
+        this.senderUserName = senderUserName;
     }
 
     public Long getExchangeId() {
@@ -50,5 +53,13 @@ public class UsersExchangeOffersResponseDTO {
 
     public void setGetPlant(String getPlant) {
         this.getPlant = getPlant;
+    }
+
+    public String getSenderUserName() {
+        return senderUserName;
+    }
+
+    public void setSenderUserName(String senderUserName) {
+        this.senderUserName = senderUserName;
     }
 }

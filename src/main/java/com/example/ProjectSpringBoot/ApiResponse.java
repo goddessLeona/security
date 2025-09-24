@@ -1,10 +1,14 @@
 package com.example.ProjectSpringBoot;
 
+import java.util.Map;
+
 public class ApiResponse <T>{
 
     private String status;
     private String message;
     private T data;
+
+    private Map<String, String> fieldErrors;
 
     public ApiResponse(String status, String message, T data) {
         this.status = status;
@@ -35,4 +39,7 @@ public class ApiResponse <T>{
     public void setData(T data) {
         this.data = data;
     }
+
+    public Map<String, String> getFieldErrors() { return fieldErrors; }
+    public void setFieldErrors(Map<String, String> fieldErrors) { this.fieldErrors = fieldErrors; }
 }

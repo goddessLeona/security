@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 public class Users {
@@ -16,11 +18,20 @@ public class Users {
 
     @Column( name = "first_Name")
     private String firstName;
+
     @Column( name = "last_name")
     private String lastName;
+
     private String email;
+
+    @Column(unique = true, nullable = false)
     private String userName;
+
+    @Column (nullable = false)
     private String password;
+
+    @Column(nullable = false)
+    private boolean enabled = true;
 
     //FK many to one... many side on users side
     //fetch to get old location data using id when adding a new user if needed
@@ -30,6 +41,15 @@ public class Users {
 
     @OneToMany(mappedBy = "user")
     private List<UsersPlants>usersPlants= new ArrayList<>();
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "user_role",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name= "role_id")
+    )
+
+    private Set<Role> roles = new HashSet<>();
 
     @JsonIgnore
     @OneToMany(mappedBy = "offeredByUser")
@@ -143,5 +163,21 @@ public class Users {
 
     public void setExchangeItem(List<Exchange_items> exchangeItem) {
         this.exchangeItem = exchangeItem;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
+
+    public Set<Role> getRoles() {
+        return roles;
     }
 }

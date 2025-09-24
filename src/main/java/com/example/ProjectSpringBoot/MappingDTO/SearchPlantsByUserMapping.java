@@ -25,6 +25,7 @@ public class SearchPlantsByUserMapping {
         //loop through and transform each UsersPlants entry into a simplified DTO and collect them into a list
         List<PlantSummeryToSearchResponseDTO> plants = usersPlantsList.stream()
                 .map(up -> new PlantSummeryToSearchResponseDTO(
+                        up.getId().getPlantId(),
                         up.getPlant().getName(),
                         up.getDescription(),
                         up.getStock()))
