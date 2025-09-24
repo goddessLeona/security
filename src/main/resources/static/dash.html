@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>plantApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/dash.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <div class="headerc">
+        <img
+          src="/images/plantAppHeader.png"
+          alt="header"
+          class="headerplant"
+        />
+        <h1 class="headerText">Exchange your plants</h1>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="navbox">
+        <span class="link start" id="start-link">Home</span>
+        <span class="link line">-</span>
+        <span class="link plant" id="plant-link">Plants</span>
+        <span class="link line">-</span>
+        <span class="link logout" id="logout-link">Log out</span>
+      </div>
+    </nav>
+
+    <!-- === HOME Page === (welcome message, the logged in users plants and add new plants) -->
+    <section class="open" id="start-page">
+      <div class="main-container">
+        <div class="side-pattern left"></div>
+        <div class="content-center">
+          <div class="about1">
+            <div class="text-box">
+              <div class="text-box3">
+                <!--Where welcome message and username of the loged in user will end up-->
+                <div id="welcomeMessage"></div>
+
+                <!-- INFO ABOUT PENDING OFFERS -->
+                <div id="aboutA">Your pending exchange offers:</div>
+                <div id="pending-offers">
+                  <table id="pending-offers-table">
+                    <thead>
+                      <tr>
+                        <th>From Sender</th>
+                        <th>Your Plant</th>
+                        <th>Get Plant</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                  <p id="pending-message"></p>
+                </div>
+
+                <!--Where the logged in users colection of plants will end up-->
+                <div id="aboutA">Your collection of plants:</div>
+                <div id="plantsInfo"></div>
+              </div>
+            </div>
+            <div>
+              <div class="formAddPlants">
+                <form id="add-plant-form">
+                  <div id="about">Add a plant to your collection:</div>
+
+                  <div class="boxInput">
+                    <label for="plantName">Plant name:</label>
+                    <input text="text" id="plantName" name="name" required />
+                  </div>
+
+                  <div class="boxInput">
+                    <label for="plantType">Type of plant:</label>
+                    <input text="text" id="plantType" name="type" required />
+                  </div>
+
+                  <div class="boxInput">
+                    <label for="plantDescription">Plant description:</label>
+                    <textarea
+                      id="plantDescription"
+                      name="description"
+                    ></textarea>
+                  </div>
+
+                  <div class="boxInput">
+                    <label for="plantStock">Plant amount:</label>
+                    <input
+                      type="number"
+                      id="plantStock"
+                      name="stock"
+                      min="1"
+                      required
+                    />
+                  </div>
+                  <div id="boxbtn">
+                    <button class="btn" type="submit">Add plant</button>
+                  </div>
+                </form>
+
+                <p id="add-plant-message" style="display: none"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-box2">
+            <!--<p>PAGE UNDER CONSTRUCTION<br /></p>-->
+          </div>
+        </div>
+        <div class="side-pattern left"></div>
+      </div>
+    </section>
+
+    <!-- === Search functions + make an exchange offer === -->
+    <section id="plant-page">
+      <div class="main-container">
+        <div class="side-pattern right"></div>
+        <div class="content-center">
+          <div id="about">Exchanging plants are cool!</div>
+          <div class="about1">
+            <div class="text-box">
+              <div class="text-box3">
+                <p>
+                  FIND NEW PLANTS<br />
+                  <br />
+                </p>
+                <!--Search plants by CITY-->
+                <div class="form-container">
+                  <form id="findplantsbycity-form">
+                    <div class="formusername">
+                      <label id="citylabel" for="city">City:</label>
+                      <input type="text" id="city" name="city" required />
+                    </div>
+
+                    <div class="cb">
+                      <button class="citybtn" type="submit">Search</button>
+                      <button type="button" id="resetCitySearch">Reset</button>
+                    </div>
+                  </form>
+                  <p id="city-message"></p>
+                  <div id="plant-results"></div>
+
+                  <!--Search plants by Plant name-->
+                  <form id="findplantsbyName-form">
+                    <div class="formusername">
+                      <label id="searchplantlabel" for="searchPlantName"
+                        >Plant name:</label
+                      >
+                      <input
+                        type="text"
+                        id="searchPlantName"
+                        name="plantName"
+                        required
+                      />
+                    </div>
+
+                    <div class="cb">
+                      <button class="plantbtn" type="submit">Search</button>
+                      <button type="button" id="resetNameSearch">Reset</button>
+                    </div>
+                  </form>
+                  <p id="plantName-message"></p>
+                  <div id="searchName-results"></div>
+
+                  <!--Search plants by username, still not working-->
+                  <form id="findplantsbyName-form">
+                    <div class="formusername">
+                      <label id="searchnamelabel" for="searchUserName"
+                        >User name:</label
+                      >
+                      <input
+                        type="text"
+                        id="searchUserName"
+                        name="userName"
+                        required
+                      />
+                    </div>
+
+                    <div class="cb">
+                      <button class="userNamebtn" type="submit">Search</button>
+                      <button type="button" id="resetUserSearch">Reset</button>
+                    </div>
+                  </form>
+                  <p id="searchUserName-message"></p>
+                  <div id="searchUserName-results"></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <!--Make exchnge offer-->
+              <div class="exchangeBox">
+                <form id="exchange-offer-form">
+                  <label for="receiver">Username of reciver: </label>
+                  <select id="receiver" required></select>
+
+                  <label for="receiverPlant">Plant you want: </label>
+                  <select id="receiverPlant" required></select>
+
+                  <label for="offerPlant"
+                    >The plant you want to exchange:
+                  </label>
+                  <select id="offerPlant"></select>
+
+                  <label for="validForDays">Valid for how many days: </label>
+                  <input type="number" id="validForDays" name="validForDays" />
+
+                  <button type="submit">Make a exchange offer</button>
+                </form>
+                <div id="exchange-message"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="side-pattern right"></div>
+      </div>
+    </section>
+
+    <!--histor maybe not sure-->
+    <section>history maybe</section>
+
+    <footer>
+      <div class="footbox"><p>contact - petra.j-son@outlook.com</p></div>
+    </footer>
+
+    <script src="js/dash.js"></script>
+  </body>
+</html>
